@@ -2722,3 +2722,21 @@ a,
     width: 160px;
   }
 }
+
+/* ── 인트로 영상 밴드 (.vimeoWrap, 히어로 위) ─────────────────
+   데스크톱은 투명 헤더가 영상 위에 겹친다(원본과 같다).
+   1023px 이하는 헤더가 흰 배경(고정, 높이 65px = padding 10×2 + 로고 45)으로 문서 위를 덮으므로
+   그 높이만큼 내린다.
+   ⚠️ 원본(055poolvilla.kr)은 640px 이하에만 margin-top:75px 를 준다 — 641~1023px 은 헤더가
+      영상 윗부분 65px 를 가리고, 640px 이하는 10px 틈이 생긴다(원본 바탕이 흰색이라 안 보였다).
+      템플릿 바탕은 테마색이라 틈이 띠로 보여 헤더 높이에 맞춘다.
+   `<video>` 는 inline 이라 아래에 글자 기준선 틈이 생겨 block 으로 둔다. */
+.vimeoWrap video {
+  display: block;
+  width: 100%;
+}
+@media only screen and (max-width: 1023px) {
+  .vimeoWrap {
+    margin-top: 65px;
+  }
+}

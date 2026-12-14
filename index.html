@@ -55,6 +55,17 @@
       <div id="header-wrap"></div>
 
       <div id="container">
+        <!-- ── 인트로 영상 밴드 ────────────────────────────
+             원본(055poolvilla.kr)은 #content 앞, 히어로 **위**에 `<video autoplay muted playsinline>`
+             한 장을 통째로 얹는다. `.vimeoWrap` 은 640px 이하 margin-top:75px(흰 헤더 높이)뿐이라
+             `<video width="100%">` 가 그대로 문서 흐름에 놓이는 밴드다 (template-A · G 와 같은 구조).
+             ⚠️ J형 index.signature 는 리드 문구만 쓰므로 그 칸의 videos/mediaType 을 영상 칸으로 쓴다.
+             ⚠️ `mediaType` 이 'video' 일 때만 노출한다. 영상 없는 숙소가 정상이라 기본은 숨김이다. -->
+        <!-- data-* : data-index-hero-video-wrap / -video (signature.videos[0], mediaType==='video') -->
+        <div class="vimeoWrap" data-index-hero-video-wrap style="display: none">
+          <video data-index-hero-video width="100%" controls autoplay muted playsinline preload="none"></video>
+        </div>
+
         <section id="content" class="main">
           <!-- ── 히어로 ──────────────────────────────────────── -->
           <div class="main_visual visual">
